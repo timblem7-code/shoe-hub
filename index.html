@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Hub | Premium Footwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .red-gradient {
+            background: linear-gradient(135deg, #ff0000 0%, #8b0000 100%);
+        }
+
+        .shoe-card:hover .shoe-img {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+
+        .btn-premium {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Cart Drawer */
+        #cart-drawer {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff0000;
+            border-radius: 10px;
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-3xl font-extrabold tracking-tighter flex items-center">
+                <span class="text-red-600">SHOE</span><span class="text-white">HUB</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#" class="hover:text-red-500 transition">Home</a>
+                <a href="#collection" class="hover:text-red-500 transition">Collection</a>
+                <a href="#contact" class="hover:text-red-500 transition">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping hover:text-red-500"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-[10px] px-1.5 rounded-full">0</span>
+                </div>
+                <i class="md:hidden fa-solid fa-bars text-2xl cursor-pointer"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2012&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-red-600 font-bold uppercase tracking-[0.3em] text-sm animate-pulse">New Arrival 2024</h2>
+                <h1 class="text-6xl md:text-8xl font-black leading-tight">STEP INTO <br> <span class="text-red-600">STYLE</span></h1>
+                <p class="text-gray-400 max-w-md text-lg">
+                    Duniya ke sabse behtareen aur premium shoes ab aapki pohanch mein. Redefine your personality with Shoe Hub.
+                </p>
+                <div class="flex space-x-4 pt-4">
+                    <a href="#collection" class="btn-premium red-gradient px-8 py-4 rounded-none font-bold uppercase text-sm tracking-widest">Shop Now</a>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" alt="Hero Shoe" class="drop-shadow-[0_35px_35px_rgba(255,0,0,0.3)] rotate-[-15deg] hover:rotate-0 transition-transform duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section id="collection" class="py-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-12">
+                <h2 class="text-4xl font-bold">Premium <span class="text-red-600">Collection</span></h2>
+                <div class="h-1 w-20 bg-red-600 mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="shoe-card group bg-black p-6 border border-zinc-800 hover:border-red-600/50 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 bg-zinc-900 aspect-square flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=1964&auto=format&fit=crop" class="shoe-img w-4/5 transition-transform duration-500" alt="Nike Red">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Air Velocity Red</h3>
+                    <p class="text-gray-500 text-sm mb-4">Professional Running Gear</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-white">$149.00</span>
+                        <button onclick="addToCart('Air Velocity Red', 149, 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=1964&auto=format&fit=crop')" class="bg-red-600 h-12 w-12 rounded-full flex items-center justify-center hover:bg-white hover:text-red-600 transition shadow-lg shadow-red-600/20">
+                            <i class="fa-solid fa-plus text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="shoe-card group bg-black p-6 border border-zinc-800 hover:border-red-600/50 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 bg-zinc-900 aspect-square flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto=format&fit=crop" class="shoe-img w-4/5 transition-transform duration-500" alt="White Sneaker">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Midnight Stealth</h3>
+                    <p class="text-gray-500 text-sm mb-4">Streetwear Special Edition</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-white">$189.00</span>
+                        <button onclick="addToCart('Midnight Stealth', 189, 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1974&auto=format&fit=crop')" class="bg-red-600 h-12 w-12 rounded-full flex items-center justify-center hover:bg-white hover:text-red-600 transition shadow-lg shadow-red-600/20">
+                            <i class="fa-solid fa-plus text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="shoe-card group bg-black p-6 border border-zinc-800 hover:border-red-600/50 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 bg-zinc-900 aspect-square flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1512374382149-4332c6c02151?q=80&w=1935&auto=format&fit=crop" class="shoe-img w-4/5 transition-transform duration-500" alt="Yellow Sport">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Urban Blaze</h3>
+                    <p class="text-gray-500 text-sm mb-4">Comfort Meets Performance</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-white">$129.00</span>
+                        <button onclick="addToCart('Urban Blaze', 129, 'https://images.unsplash.com/photo-1512374382149-4332c6c02151?q=80&w=1935&auto=format&fit=crop')" class="bg-red-600 h-12 w-12 rounded-full flex items-center justify-center hover:bg-white hover:text-red-600 transition shadow-lg shadow-red-600/20">
+                            <i class="fa-solid fa-plus text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full md:w-[400px] bg-zinc-950 z-[60] translate-x-full border-l border-zinc-800 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-zinc-800 flex justify-between items-center bg-black">
+            <h2 class="text-2xl font-bold uppercase tracking-tighter">Your <span class="text-red-600">Cart</span></h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Items added here dynamically -->
+            <p id="empty-cart-msg" class="text-gray-500 text-center mt-20">Your cart is empty.</p>
+        </div>
+
+        <div id="cart-footer" class="p-6 border-t border-zinc-800 bg-black hidden">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-400 uppercase tracking-widest text-sm">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-black">$0.00</span>
+            </div>
+            <button onclick="showCheckout()" class="w-full btn-premium red-gradient py-4 font-black uppercase tracking-[0.2em] text-sm">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 modal-overlay" onclick="hideCheckout()"></div>
+        <div class="relative bg-zinc-900 w-full max-w-2xl border border-zinc-800 p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black uppercase tracking-tighter italic">Checkout <span class="text-red-600">Details</span></h2>
+                <button onclick="hideCheckout()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Order Summary -->
+                <div class="bg-black p-6 border border-zinc-800">
+                    <h3 class="font-bold uppercase tracking-widest text-red-500 mb-4 text-sm">Order Summary</h3>
+                    <div id="summary-items" class="space-y-4 mb-6">
+                        <!-- Summary items -->
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800 flex justify-between font-black text-xl">
+                        <span>TOTAL</span>
+                        <span id="summary-total" class="text-red-600"></span>
+                    </div>
+                </div>
+
+                <!-- Shipping Form -->
+                <form id="order-form" onsubmit="handleOrder(event)" class="space-y-4">
+                    <h3 class="font-bold uppercase tracking-widest text-red-500 mb-4 text-sm">Shipping Info</h3>
+                    <div>
+                        <label class="block text-[10px] uppercase text-gray-500 mb-1 tracking-widest">Full Name</label>
+                        <input type="text" required id="cust-name" class="w-full bg-zinc-800 border border-zinc-700 p-3 focus:outline-none focus:border-red-600 transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase text-gray-500 mb-1 tracking-widest">Phone Number</label>
+                        <input type="tel" required id="cust-phone" class="w-full bg-zinc-800 border border-zinc-700 p-3 focus:outline-none focus:border-red-600 transition text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase text-gray-500 mb-1 tracking-widest">Delivery Address</label>
+                        <textarea required id="cust-address" rows="3" class="w-full bg-zinc-800 border border-zinc-700 p-3 focus:outline-none focus:border-red-600 transition text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-premium red-gradient py-4 font-black uppercase tracking-widest text-xs mt-4">Confirm Order (Cash on Delivery)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Overlay -->
+    <div id="success-msg" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black">
+        <div class="text-center space-y-6">
+            <div class="h-24 w-24 bg-red-600 rounded-full flex items-center justify-center mx-auto animate-bounce">
+                <i class="fa-solid fa-check text-5xl"></i>
+            </div>
+            <h2 class="text-5xl font-black italic">ORDER PLACED!</h2>
+            <p class="text-gray-400">Thank you, <span id="placed-name" class="text-white"></span>. Your order is being processed.</p>
+            <button onclick="window.location.reload()" class="border border-white px-8 py-3 uppercase text-xs tracking-widest hover:bg-white hover:text-black transition">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black pt-20 pb-10 border-t border-zinc-900 mt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2">
+                <div class="text-4xl font-extrabold tracking-tighter mb-6">
+                    <span class="text-red-600">SHOE</span><span class="text-white">HUB</span>
+                </div>
+                <p class="text-gray-500 max-w-sm">Premium footwear for the elite. Luxury meets performance.</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-10 border-t border-zinc-900 text-center text-gray-600 text-sm">
+            &copy; 2024 SHOE HUB.
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartUI();
+            toggleCart(); // Show drawer when item added
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const footer = document.getElementById('cart-footer');
+            const totalDisplay = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+
+            count.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                footer.classList.add('hidden');
+                container.innerHTML = '<p id="empty-cart-msg" class="text-gray-500 text-center mt-20">Your cart is empty.</p>';
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            footer.classList.remove('hidden');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="flex items-center space-x-4 bg-zinc-900 p-3 border border-zinc-800">
+                        <img src="${item.img}" class="w-16 h-16 object-cover" alt="">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-sm uppercase">${item.name}</h4>
+                            <p class="text-red-500 font-bold">$${item.price}</p>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-gray-600 hover:text-red-500"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+
+            totalDisplay.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function showCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const summaryContainer = document.getElementById('summary-items');
+            const totalDisplay = document.getElementById('summary-total');
+            
+            summaryContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price;
+                summaryContainer.innerHTML += `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-gray-400">${item.name}</span>
+                        <span class="font-bold">$${item.price}</span>
+                    </div>
+                `;
+            });
+
+            totalDisplay.innerText = `$${total.toFixed(2)}`;
+            modal.classList.remove('hidden');
+            toggleCart(); // Close drawer
+        }
+
+        function hideCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            document.getElementById('placed-name').innerText = name;
+            
+            // Hide everything and show success
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            
+            // Clear cart
+            cart = [];
+            updateCartUI();
+        }
+
+        // Animation for cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.shoe-card').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
